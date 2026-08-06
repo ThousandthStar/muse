@@ -1,0 +1,24 @@
+[package]
+name = "muse"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "muse"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4.4", features = ["derive"] }
+serde = { version = "1.0", features = ["derive"] }
+# preserve_order keeps the user's existing settings.json key order intact
+# instead of alphabetizing it on every write.
+serde_json = { version = "1.0", features = ["preserve_order"] }
+toml = "0.8"
+anyhow = "1.0"
+dirs = "5.0"
+libc = "0.2"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
